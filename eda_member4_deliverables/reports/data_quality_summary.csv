@@ -1,0 +1,58 @@
+group,check,affected,percent,status,severity,recommended_treatment
+Missing,Missing values: Date,0,0.0,PASS,-,No action
+Missing,Missing values: Store ID,0,0.0,PASS,-,No action
+Missing,Missing values: Product ID,0,0.0,PASS,-,No action
+Missing,Missing values: Category,0,0.0,PASS,-,No action
+Missing,Missing values: Region,0,0.0,PASS,-,No action
+Missing,Missing values: Inventory Level,0,0.0,PASS,-,No action
+Missing,Missing values: Units Sold,0,0.0,PASS,-,No action
+Missing,Missing values: Units Ordered,0,0.0,PASS,-,No action
+Missing,Missing values: Demand Forecast,0,0.0,PASS,-,No action
+Missing,Missing values: Price,0,0.0,PASS,-,No action
+Missing,Missing values: Discount,0,0.0,PASS,-,No action
+Missing,Missing values: Weather Condition,0,0.0,PASS,-,No action
+Missing,Missing values: Holiday/Promotion,0,0.0,PASS,-,No action
+Missing,Missing values: Competitor Pricing,0,0.0,PASS,-,No action
+Missing,Missing values: Seasonality,0,0.0,PASS,-,No action
+Duplicates,Exact duplicate rows,0,0.0,PASS,-,No action
+Duplicates,Duplicate Date+Store+Product keys,0,0.0,PASS,-,No action
+Types,Invalid or unparseable dates,0,0.0,PASS,-,No action
+Types,Dates out of chronological order in file,0,0.0,PASS,-,No action
+Types,Non-numeric values: Inventory Level,0,0.0,PASS,-,No action
+Types,Non-numeric values: Units Sold,0,0.0,PASS,-,No action
+Types,Non-numeric values: Units Ordered,0,0.0,PASS,-,No action
+Types,Non-numeric values: Demand Forecast,0,0.0,PASS,-,No action
+Types,Non-numeric values: Price,0,0.0,PASS,-,No action
+Types,Non-numeric values: Discount,0,0.0,PASS,-,No action
+Types,Non-numeric values: Competitor Pricing,0,0.0,PASS,-,No action
+Types,Unexpected category: Category,0,0.0,PASS,-,No action
+Types,Unexpected category: Region,0,0.0,PASS,-,No action
+Types,Unexpected category: Weather Condition,0,0.0,PASS,-,No action
+Types,Unexpected category: Seasonality,0,0.0,PASS,-,No action
+Types,Malformed identifier: Store ID,0,0.0,PASS,-,No action
+Types,Malformed identifier: Product ID,0,0.0,PASS,-,No action
+Validity,Negative Inventory Level,0,0.0,PASS,-,No action
+Validity,Negative Units Sold,0,0.0,PASS,-,No action
+Validity,Negative Units Ordered,0,0.0,PASS,-,No action
+Validity,Negative Demand Forecast,673,0.921,ISSUE,High,Keep raw value and flag; clip to 0 only in a separate column if the field is used
+Validity,Negative Price,0,0.0,PASS,-,No action
+Validity,Negative Discount,0,0.0,PASS,-,No action
+Validity,Negative Competitor Pricing,0,0.0,PASS,-,No action
+Validity,"Holiday/Promotion not in {0,1}",0,0.0,PASS,-,No action
+Validity,Discount outside 0-100,0,0.0,PASS,-,No action
+Business,Units Sold exceeds Inventory Level,0,0.0,PASS,-,No action
+Business,Units Ordered exceeds Inventory Level (may be normal replenishment),10055,13.755,ISSUE,Info,Not an error by itself; confirm ordering policy
+Business,Price <= 0,0,0.0,PASS,-,No action
+Business,Competitor price <= 0,0,0.0,PASS,-,No action
+Business,Competitor price differs from own price by more than 25%,2060,2.818,ISSUE,Info,"The absolute gap stays within a few units, so large ratios occur at low prices; confirm matching"
+Mapping,Products mapped to more than one category,20,100.0,ISSUE,High,Obtain product master; do not treat Category as a static attribute
+Mapping,Stores mapped to more than one region,5,100.0,ISSUE,High,Obtain store master; do not treat Region as a static attribute
+Business,Seasonality differs from calendar season (Northern Hemisphere),54714,74.848,ISSUE,High,Exclude Seasonality; derive season from Date
+Business,Days carrying more than one season label,731,100.0,ISSUE,High,Exclude Seasonality (inconsistent in any hemisphere)
+Business,Store-days carrying more than one weather label,3655,100.0,ISSUE,Medium,Confirm source of weather; treat as unreliable
+Business,Inventory does not equal previous inventory - sold + ordered,72852,99.797,ISSUE,High,"Do not reconstruct stock flow; request field definitions, lead times and adjustments"
+Leakage,"Demand Forecast within [-10, +20] units of same-day Units Sold",73100,100.0,ISSUE,Critical,Exclude from features unless provenance and timestamp are proven
+Coverage,Missing calendar dates,0,0.0,PASS,-,No action
+Coverage,Days with fewer or more records than stores x products,0,0.0,PASS,-,No action
+Coverage,Missing store-product combinations,0,0.0,PASS,-,No action
+Coverage,Series with incomplete history,0,0.0,PASS,-,No action
